@@ -29,7 +29,10 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             .HasForeignKey(x => x.AnuncioId).OnDelete(DeleteBehavior.Restrict);
         modelBuilder.Entity<Frete>().HasOne(x => x.Transportador).WithMany()
             .HasForeignKey(x => x.TransportadorId).OnDelete(DeleteBehavior.Restrict);
-        modelBuilder.Entity<Entrega>().HasOne(x => x.Frete).WithMany()
-            .HasForeignKey(x => x.FreteId).OnDelete(DeleteBehavior.Cascade);
+        modelBuilder.Entity<Entrega>()
+            .HasOne(x => x.Frete)
+            .WithMany(x => x.Entregas)
+            .HasForeignKey(x => x.FreteId)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }
